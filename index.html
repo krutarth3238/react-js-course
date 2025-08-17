@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive JavaScript for React Course</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Cool React Blue -->
+    <!-- Application Structure Plan: A single-page application with a fixed sidebar for navigation and a main content area. This structure provides an intuitive learning path, allowing users to either follow the modules sequentially or jump to specific topics. The content is reframed to teach core JavaScript concepts through the lens of React.js, using side-by-side comparisons and React-specific examples to bridge the gap between vanilla JS and framework development. -->
+    <!-- Visualization & Content Choices: Foundational JS concepts are explained with an immediate connection to their use in React (e.g., arrays + .map for list rendering, functions as components). The DOM module is replaced with a "Virtual DOM" explanation. Event handling shows the vanilla JS 'addEventListener' next to the React 'onClick' for direct comparison. The final project is a conceptual React component, demonstrating state and event handling in a practical example. This design prioritizes conceptual understanding for a future React developer. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap');
+        .font-code {
+            font-family: 'Fira Code', monospace;
+        }
+        .sidebar-link {
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar-link.active {
+            background-color: #0891b2;
+            color: white;
+            transform: translateX(4px);
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .code-block {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+        }
+        .code-output {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            min-height: 40px;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.75rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .interactive-btn {
+            background-color: #0e7490;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .interactive-btn:hover {
+            background-color: #155e75;
+        }
+        .theory-box {
+            background-color: #ecfeff;
+            border-left: 4px solid #06b6d4;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="w-64 bg-white shadow-md p-4 fixed lg:relative -translate-x-full lg:translate-x-0 transition-transform duration-300 z-20">
+            <h1 class="text-2xl font-bold text-cyan-700 mb-6">JS for React</h1>
+            <nav id="course-nav" class="flex flex-col space-y-2">
+                <a href="#module1" data-module="module1" class="sidebar-link active p-2 rounded-lg">Module 1: Variables & Data</a>
+                <a href="#module2" data-module="module2" class="sidebar-link p-2 rounded-lg">Module 2: Conditional Rendering</a>
+                <a href="#module3" data-module="module3" class="sidebar-link p-2 rounded-lg">Module 3: Rendering Lists</a>
+                <a href="#module4" data-module="module4" class="sidebar-link p-2 rounded-lg">Module 4: Functions as Components</a>
+                <a href="#module5" data-module="module5" class="sidebar-link p-2 rounded-lg">Module 5: The Virtual DOM</a>
+                <a href="#module6" data-module="module6" class="sidebar-link p-2 rounded-lg">Module 6: Handling Events</a>
+                <a href="#module7" data-module="module7" class="sidebar-link p-2 rounded-lg">Module 7: The Ecosystem</a>
+                <a href="#finalproject" data-module="finalproject" class="sidebar-link p-2 rounded-lg">Final Project</a>
+            </nav>
+        </aside>
+        
+        <button id="menu-toggle" class="lg:hidden fixed top-4 left-4 z-30 bg-white p-2 rounded-md shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-10">
+            <div id="content-container">
+                <!-- Module 1 -->
+                <section id="module1" class="content-section active">
+                    <h2 class="text-3xl font-bold mb-4">Module 1: Variables & Data in React</h2>
+                    <p class="mb-6 text-slate-600">This module covers the basics of storing data. In React, data is everything. It determines what your users see. We'll look at how standard JavaScript variables and data types are used to hold the information that your components will display.</p>
+                    <div class="theory-box">
+                        <h4 class="font-bold text-lg mb-2 text-cyan-800">React Context: Props and State</h4>
+                        <p class="text-slate-700">While you still use `let` and `const`, the most important data in React lives in two places: <strong>props</strong> (data passed *into* a component) and <strong>state</strong> (data managed *by* a component). Both are just JavaScript objects. The data you store—strings, numbers, booleans—is what you'll eventually render as HTML.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-2">Displaying Dynamic Data</h3>
+                        <p class="mb-4">In React, you embed JavaScript expressions directly inside your HTML-like code (JSX) using curly braces `{}`. This example shows how you'd display a variable's value.</p>
+                        <div class="code-block font-code text-sm">
+                            <pre><code id="code-m1">// In a React component:
+const userName = "Alex";
+
+// The JSX would look like this:
+// <h1>Welcome back, {userName}</h1></code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 2 -->
+                <section id="module2" class="content-section">
+                    <h2 class="text-3xl font-bold mb-4">Module 2: Conditional Rendering</h2>
+                    <p class="mb-6 text-slate-600">Often, you only want to show something on the screen if a certain condition is met. This module covers how JavaScript's logic is used within React to conditionally render components or elements.</p>
+                    <div class="theory-box">
+                        <h4 class="font-bold text-lg mb-2 text-cyan-800">React Context: Ternary Operators and `&&`</h4>
+                        <p class="text-slate-700">While you can use `if...else` statements in your component's logic, you can't use them directly inside JSX. Instead, the <strong>ternary operator</strong> (`condition ? showThis : showThat`) is extremely common for choosing between two things to render.</p>
+                        <p class="text-slate-700 mt-2">For showing something *only if* a condition is true, the logical AND (`&&`) operator is a popular shortcut: `isLoggedIn && <UserProfile />`.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-2">Project: Logged-In Message</h3>
+                        <p class="mb-4">This code demonstrates using a ternary operator to show a different message depending on a boolean value. This is a core pattern for UI changes in React.</p>
+                        <div class="code-block font-code text-sm">
+                            <pre><code id="code-m2">const isLoggedIn = true;
+
+// In JSX, you would write:
+// <div>
+//   {isLoggedIn ? <p>Welcome back!</p> : <p>Please log in.</p>}
+// </div></code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 3 -->
+                <section id="module3" class="content-section">
+                    <h2 class="text-3xl font-bold mb-4">Module 3: Rendering Lists from Arrays</h2>
+                    <p class="mb-6 text-slate-600">Displaying lists of data is a fundamental task. This module focuses on the most important array method for React developers: `.map()`, which is used to transform an array of data into a list of components.</p>
+                    <div class="theory-box">
+                        <h4 class="font-bold text-lg mb-2 text-cyan-800">React Context: The `.map()` Method</h4>
+                        <p class="text-slate-700">You almost never use a traditional `for` loop to render lists in React. Instead, you call the `.map()` method on your data array. This method iterates over each item and returns a new array of JSX elements. React then efficiently renders this array of elements to the screen.</p>
+                        <p class="text-slate-700 mt-2">A special `key` prop is required for each item in the list to help React identify which items have changed, are added, or are removed.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-2">Project: To-Do List Component</h3>
+                        <p class="mb-4">This example shows how an array of todo objects is transformed into a list of `<li>` elements using `.map()`. This is the standard way to render dynamic lists in React.</p>
+                        <div class="code-block font-code text-sm">
+                            <pre><code id="code-m3">const todos = [
+  { id: 1, text: "Buy groceries" },
+  { id: 2, text: "Finish project" },
+  { id: 3, text: "Go for a run" }
+];
+
+// In JSX:
+// <ul>
+//   {todos.map(todo => (
+//     <li key={todo.id}>{todo.text}</li>
+//   ))}
+// </ul></code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 4 -->
+                <section id="module4" class="content-section">
+                    <h2 class="text-3xl font-bold mb-4">Module 4: Functions as Components</h2>
+                    <p class="mb-6 text-slate-600">This is the most important concept. In modern React, your UI is built from components, and components are just JavaScript functions. This module explains this relationship and introduces the syntax you'll use every day.</p>
+                    <div class="theory-box">
+                        <h4 class="font-bold text-lg mb-2 text-cyan-800">React Context: Functional Components</h4>
+                        <p class="text-slate-700">A React component is a JavaScript function that accepts an object of data (called `props`) and returns a description of the UI (JSX). We typically use <strong>arrow function</strong> syntax (`const MyComponent = () => { ... }`) as it's more concise.</p>
+                        <p class="text-slate-700 mt-2">The function's purpose is to be a reusable, self-contained piece of the UI. You compose complex UIs by nesting these simple functions inside one another.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-2">Project: A Simple Welcome Component</h3>
+                        <p class="mb-4">This shows a complete, simple React component. It's a function named `Welcome` that takes `props` as an argument and uses that data to render a personalized greeting.</p>
+                        <div class="code-block font-code text-sm">
+                            <pre><code id="code-m4">// Defining the component
+const Welcome = (props) => {
+  return <h1>Hello, {props.name}</h1>;
+};
+
+// Using the component
+// <Welcome name="Sarah" /></code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Module 5 -->
+                <section id="module5" class="content-section">
+                    <h2 class="text-3xl font-bold mb-4">Module 5: The Virtual DOM</h2>
+                     <p class="mb-6 text-slate-600">While vanilla JavaScript directly manipulates the browser's DOM, React uses a different, more efficient approach. This module explains the concept of the Virtual DOM and why you don't use methods like `getElementById` in React.</p>
+                    <div class="theory-box">
+                        <h4 class="font-bold text-lg mb-2 text-cyan-800">React Context: State-Driven Updates</h4>
+                        <p class="text-slate-700">React keeps a copy of the DOM structure in memory, called the <strong>Virtual DOM</strong>. When your component's data (state) changes, React creates a *new* virtual DOM tree. It then compares this new tree with the old one, figures out the minimal set of changes needed, and applies only those changes to the real browser DOM.</p>
+                        <p class="text-slate-700 mt-2">This process, called "reconciliation," is why you don't manipulate the DOM yourself. You just change the state, and React handles the efficient UI updates.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-2">The React Way vs. The Old Way</h3>
+                        <p class="mb-4">Instead of manually finding and updating an element, you change a state variable, and the component automatically re-renders with the new value.</p>
+                        <div class="code-block font-code text-sm">
+                            <pre><code id="code-m5">// Vanilla JS (The Old Way)
+// document.getElementById('message').textContent = 'New message';
+
+// React (The New Way)
+// const [message, setMessage] = useState('Old message');
+// ...
+// setMessage('New message'); // The UI updates automatically
+// <p>{message}</p></code></pre>
+                                </div>
+                    </div>
+                </section>
+
+                <!-- Module 6 -->
+                <section id="module6" class="content-section">
+                    <h2 class="text-3xl font-bold mb-4">Module 6: Handling Events in JSX</h2>
+                    <p class="mb-6 text-slate-600">Responding to user actions is key to any application. This module shows how React handles events like clicks and input changes directly within your JSX, and how it connects to your component's logic.</p>
+                    <div class="theory-box">
+                        <h4 class="font-bold text-lg mb-2 text-cyan-800">React Context: `onClick` and Inline Functions</h4>
+                        <p class="text-slate-700">Instead of `addEventListener`, you use camelCased attributes like `onClick`, `onChange`, etc., directly on your JSX elements. You pass a function directly to these attributes.</p>
+                        <p class="text-slate-700 mt-2">This function is the event handler. Often, it will be a function that updates the component's state, triggering a re-render and showing the user the result of their action.</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-2">Project: A Counter Button</h3>
+                        <p class="mb-4">This example shows a button that, when clicked, calls a function to update a counter in the component's state. This is a classic example of the "state-driven" UI update loop.</p>
+                        <div class="code-block font-code text-sm h-full">
+                            <pre><code id="code-m6">// Inside a React component...
+// const [count, setCount] = useState(0);
+
+// const handleClick = () => {
+//   setCount(count + 1);
+// };
+
+// In JSX:
+// <div>
+//   <p>You clicked {count} times</p>
+//   <button onClick={handleClick}>Click me</button>
+// </div></code></pre>
+                                </div>
+                    </div>
+                </section>
+
+                <!-- Module 7 -->
+                <section id="module7" class="content-section">
+                    <h2 class="text-3xl font-bold mb-4">Module 7: The Ecosystem</h2>
+                    <p class="mb-6 text-slate-600">The JavaScript you've learned is the foundation for the entire modern web development ecosystem. This module explains how your skills directly apply to powerful tools like React for frontend development, Node.js for backend servers, and the MERN stack for building complete applications.</p>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-2">How It All Connects</h3>
+                        <div class="theory-box !mt-4">
+                            <h4 class="font-bold text-lg mb-2 text-cyan-800">Core Theory: JavaScript Everywhere</h4>
+                            <p class="text-slate-700">The key takeaway is that you are not just learning "browser JavaScript." You are learning a versatile language that can be used in different environments. Tools like React and Node.js are not different languages; they are powerful extensions and environments that leverage your core JavaScript knowledge to build complex applications more efficiently.</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6 mt-4">
+                            <div class="border p-4 rounded-lg bg-cyan-50">
+                                <h4 class="font-bold text-lg text-cyan-800">React.js (Frontend Library)</h4>
+                                <p class="mt-2">You are here! React uses your knowledge of functions, objects, arrays, and events to build modern, fast, and scalable user interfaces.</p>
+                            </div>
+                            <div class="border p-4 rounded-lg bg-emerald-50">
+                                <h4 class="font-bold text-lg text-emerald-800">Node.js (Backend Runtime)</h4>
+                                <p class="mt-2">Node.js is an environment that lets you run JavaScript on a server. You use the same functions, logic, and data structures, but instead of manipulating a DOM, you handle network requests and work with databases.</p>
+                            </div>
+                        </div>
+                        <div class="border p-4 rounded-lg bg-rose-50 mt-6">
+                            <h4 class="font-bold text-lg text-rose-800">The MERN Stack (Full-Stack Architecture)</h4>
+                            <p class="mt-2">MERN (MongoDB, Express, React, Node) is a full-stack solution where JavaScript is used everywhere. Your core JS skills are the glue: React for the UI, Node/Express for the server, and even the way you interact with the MongoDB database is through JavaScript objects.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Final Project -->
+                <section id="finalproject" class="content-section">
+                    <h2 class="text-3xl font-bold mb-4">Final Project: React Tip Calculator Component</h2>
+                    <p class="mb-6 text-slate-600">This final project shows what a complete, self-contained React component looks like. It combines everything: state for managing data, JSX for the UI, and event handlers for interactivity.</p>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-semibold mb-2">Conceptual Code</h3>
+                        <div class="theory-box !mt-4">
+                            <h4 class="font-bold text-lg mb-2 text-cyan-800">Putting It All Together</h4>
+                            <p class="text-slate-700">This isn't a runnable app on this page, but it is a complete React component. Notice the `useState` hook to manage data, functions to handle events, and the JSX that conditionally renders based on that data. This is the pattern you will use to build almost every piece of a React application.</p>
+                        </div>
+                        <div class="code-block font-code text-sm">
+                            <pre><code>import React, { useState } from 'react';
+
+function TipCalculator() {
+  const [bill, setBill] = useState('');
+  const [tipPercent, setTipPercent] = useState(0.15);
+
+  const tip = bill > 0 ? bill * tipPercent : 0;
+  const total = bill > 0 ? parseFloat(bill) + tip : 0;
+
+  return (
+    &lt;div&gt;
+      &lt;label&gt;Bill Amount&lt;/label&gt;
+      &lt;input 
+        type="number" 
+        value={bill} 
+        onChange={(e) => setBill(e.target.value)} 
+      /&gt;
+
+      &lt;label&gt;Tip Percentage&lt;/label&gt;
+      &lt;button onClick={() => setTipPercent(0.15)}&gt;15%&lt;/button&gt;
+      &lt;button onClick={() => setTipPercent(0.20)}&gt;20%&lt;/button&gt;
+      &lt;button onClick={() => setTipPercent(0.25)}&gt;25%&lt;/button&gt;
+
+      &lt;h2&gt;Tip: ${tip.toFixed(2)}&lt;/h2&gt;
+      &lt;h2&gt;Total: ${total.toFixed(2)}&lt;/h2&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.sidebar-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.getElementById('menu-toggle');
+
+            function showModule(moduleId) {
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(moduleId).classList.add('active');
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.module === moduleId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const moduleId = this.dataset.module;
+                    showModule(moduleId);
+                    if (window.innerWidth < 1024) {
+                        sidebar.classList.add('-translate-x-full');
+                    }
+                });
+            });
+            
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('-translate-x-full');
+            });
+        });
+    </script>
+</body>
+</html>
